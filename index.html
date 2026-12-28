@@ -12,16 +12,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+
+<!-- page view: these two radio buttons decide what is shown. class="fam" = families only, class="nan" = nannies only, no class = both -->
+<input class="view-input" type="radio" name="view" id="v-fam" value="family" aria-label="Hledám chůvu" checked>
+<input class="view-input" type="radio" name="view" id="v-nan" value="nanny" aria-label="Chci být chůvou">
 
 <header class="site-header">
     <a class="logo" href="#top" aria-label="CareConnect"><span class="care">Care</span><span class="connect">Connect</span></a>
     <nav>
         <a href="#o-mne">O mně</a>
-        <a href="#proc">Proč CareConnect</a>
-        <a href="#sluzby">Služby</a>
-        <a href="#pro-chuvy">Pro chůvy</a>
+        <a href="#proc"><span class="fam">Proč CareConnect</span><span class="nan">Koho hledám</span></a>
+        <a href="#sluzby"><span class="fam">Služby</span><span class="nan">Spolupráce</span></a>
+        <a href="#recenze">Recenze</a>
         <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="lang" role="group" aria-label="Jazyk">
@@ -35,10 +40,23 @@
     <section class="hero">
         <div class="hero-text">
             <h1 class="wordmark"><span class="care">Care</span><span class="connect">Connect</span></h1>
-            <p class="lead">Místo, které propojuje rodiny s ověřenými chůvami v Praze, okolí a zahraničí.</p>
-            <div class="hero-actions">
-                <a class="btn" href="#kontakt">Hledám chůvu</a>
-                <a class="btn btn-outline" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Dotazník pro chůvy</a>
+            <div class="switch view-switch">
+                <label for="v-fam">Hledám chůvu</label>
+                <label for="v-nan">Chci být chůvou</label>
+            </div>
+            <div class="hero-copy fam">
+                <p class="lead">Místo, které propojuje rodiny s ověřenými chůvami v Praze, okolí a zahraničí.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="#kontakt">Napište mi</a>
+                    <a class="btn btn-outline" href="#jak">Jak to funguje</a>
+                </div>
+            </div>
+            <div class="hero-copy nan">
+                <p class="lead">Hledáš smysluplnou práci jako chůva? Propojím tě s rodinou, která ti sedne.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Vyplnit dotazník</a>
+                    <a class="btn btn-outline" href="#jak">Jak to funguje</a>
+                </div>
             </div>
         </div>
         <figure class="hero-photo">
@@ -58,34 +76,81 @@
     </section>
 
     <section id="proc" class="section band">
-        <div class="narrow">
+        <div class="narrow fam">
             <h2>Proč CareConnect vznikl?</h2>
             <p>Jako chůva vím, jak náročná je někdy péče o děti a jejich rodiny. A ještě náročnější je, když nemáte ty správné lidi.</p>
             <p>Proto jsem se rozhodla, že založím CareConnect – místo, které pomáhá propojit rodiny a chůvy.</p>
+        </div>
+        <div class="narrow nan">
+            <h2>Koho hledám?</h2>
+            <p>Práce chůvy není jen o hlídání dětí. Je to o podpoře, důvěře a o tom být pro rodinu oporou v každodenním životě.</p>
+            <h3>Hledám tebe, pokud…</h3>
+            <ul class="checks">
+                <li>máš zkušenosti s hlídáním dětí</li>
+                <li>zvládneš pomoct i s domácností</li>
+                <li>jsi spolehlivá a empatická</li>
+            </ul>
         </div>
     </section>
 
     <section id="jak" class="section">
         <h2>Jak to funguje</h2>
-        <ol class="steps">
+        <ol class="steps fam">
             <li><h3>Pošlete poptávku</h3><p>Napište, co hledáte: kolik dětí, jak často a kdy.</p></li>
             <li><h3>Vybereme vhodnou chůvu</h3><p>Společně vybereme z chův, které jsem sama ověřila.</p></li>
             <li><h3>Propojím vás s chůvou</h3><p>Seznámím rodinu s chůvou, aby si všichni sedli.</p></li>
         </ol>
+        <ol class="steps nan">
+            <li><h3>Vyplň dotazník</h3><p>Stačí krátký formulář, nebo mi napiš zprávu.</p></li>
+            <li><h3>Poznáme se</h3><p>Každou chůvu si sama ověřuji, proto se nejdřív poznáme.</p></li>
+            <li><h3>Propojím tě s rodinou</h3><p>Najdeme spolupráci, která bude vyhovovat právě tobě.</p></li>
+        </ol>
     </section>
 
     <section id="sluzby" class="section tinted">
-        <h2>Služby</h2>
+        <h2 class="fam">Služby</h2>
+        <h2 class="nan">Typy spolupráce</h2>
         <!-- on phones this is a swipeable carousel, one card at a time -->
-        <div class="cards" tabindex="0" role="region" aria-label="Přehled služeb">
+        <div class="cards fam" tabindex="0" role="region" aria-label="Přehled služeb">
             <article><h3>Jednorázové hlídání</h3><p>Nárazové hlídání na jeden den nebo na večerní akci.</p></article>
             <article><h3>Víkendová výpomoc</h3><p>Pomoc s dětmi, když ji potřebujete právě o víkendu.</p></article>
             <article><h3>Večerní hlídání</h3><p>Hlídání ve večerních hodinách, abyste měli čas i pro sebe.</p></article>
             <article><h3>Part-time spolupráce</h3><p>Pravidelná pomoc na několik hodin týdně.</p></article>
             <article><h3>Full-time chůva</h3><p>Až 45 hodin týdně s chůvou, která se stane součástí rodiny.</p></article>
         </div>
+        <div class="cards nan" tabindex="0" role="region" aria-label="Typy spolupráce pro chůvy">
+            <article><h3>Jednorázová spolupráce</h3><p>Nárazové hlídání na jeden den nebo na večerní akci.</p></article>
+            <article><h3>Víkendová výpomoc</h3><p>Máš čas jen o víkendu? Pak je tohle správná volba.</p></article>
+            <article><h3>Večerní hlídání</h3><p>Přes den máš školu nebo jinou práci a večer chceš využít smysluplně.</p></article>
+            <article><h3>Part-time spolupráce</h3><p>Pravidelná pomoc na několik hodin týdně.</p></article>
+            <article><h3>Full-time chůva</h3><p>Pracuj až 45 hodin týdně a staň se součástí rodiny.</p></article>
+        </div>
         <p class="swipe-hint" aria-hidden="true">← posuňte prstem →</p>
         <p class="center">Každou spolupráci vybírám individuálně podle potřeb rodiny i chůvy.</p>
+    </section>
+
+    <section id="recenze" class="section">
+        <h2>Recenze</h2>
+        <!-- switch without JavaScript: two hidden radio buttons, the labels below act as the switch -->
+        <input class="rev-input" type="radio" name="recenze" id="r-rodiny" checked>
+        <input class="rev-input" type="radio" name="recenze" id="r-chuvy">
+        <div class="switch">
+            <label for="r-rodiny">Od rodin</label>
+            <label for="r-chuvy">Od chův</label>
+        </div>
+
+        <!-- to add a photo, replace <div class="placeholder">…</div> with <img src="images/recenze/jmeno.jpg" alt="…"> -->
+        <div class="reviews reviews-rodiny" tabindex="0" role="region" aria-label="Recenze od rodin">
+            <figure class="review"><div class="placeholder">Fotka</div><figcaption><blockquote><em>[doplnit text recenze]</em></blockquote><cite><em>[jméno, např. Petra – maminka dvou dětí]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Fotka</div><figcaption><blockquote><em>[doplnit text recenze]</em></blockquote><cite><em>[jméno]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Fotka</div><figcaption><blockquote><em>[doplnit text recenze]</em></blockquote><cite><em>[jméno]</em></cite></figcaption></figure>
+        </div>
+        <div class="reviews reviews-chuvy" tabindex="0" role="region" aria-label="Recenze od chův">
+            <figure class="review"><div class="placeholder">Fotka</div><figcaption><blockquote><em>[doplnit text recenze]</em></blockquote><cite><em>[jméno, např. Anna – chůva]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Fotka</div><figcaption><blockquote><em>[doplnit text recenze]</em></blockquote><cite><em>[jméno]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Fotka</div><figcaption><blockquote><em>[doplnit text recenze]</em></blockquote><cite><em>[jméno]</em></cite></figcaption></figure>
+        </div>
+        <p class="swipe-hint" aria-hidden="true">← posuňte prstem →</p>
     </section>
 
     <section id="galerie" class="section">
@@ -95,31 +160,20 @@
         <p class="center"><a class="btn btn-navy" href="https://www.instagram.com/c.a.r.e.connect" target="_blank" rel="noopener">Sledujte @c.a.r.e.connect</a></p>
     </section>
 
-    <section id="pro-chuvy" class="section tinted">
-        <div class="narrow">
-            <h2>Pro chůvy</h2>
-            <p>Práce chůvy není jen o hlídání dětí. Je to o podpoře, důvěře a o tom být pro rodinu oporou v každodenním životě.</p>
-            <h3>Hledám tebe, pokud…</h3>
-            <ul>
-                <li>máš zkušenosti s hlídáním dětí,</li>
-                <li>zvládneš pomoct i s domácností,</li>
-                <li>jsi spolehlivá a empatická.</li>
-            </ul>
-            <p>Spolupráce se přizpůsobí tvým možnostem: jednorázová, víkendová, večerní, part-time i full-time.</p>
-            <p><a class="btn btn-navy" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Vyplnit dotazník</a></p>
-        </div>
-    </section>
-
     <section id="kontakt" class="section band">
         <div class="narrow">
             <h2>Kontakt</h2>
-            <p>Napište nebo zavolejte, domluvíme se.</p>
+            <p class="fam">Napište nebo zavolejte, domluvíme se.</p>
+            <p class="nan">Vyplň krátký dotazník, nebo mi rovnou napiš.</p>
+            <p class="nan"><a class="btn" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Vyplnit dotazník</a></p>
             <ul class="contact">
                 <li><a href="mailto:careconnect@email.cz">careconnect@email.cz</a></li>
                 <li><a href="tel:+420000000000">+420 000 000 000</a></li>
                 <li><a href="https://wa.me/420000000000" target="_blank" rel="noopener">WhatsApp</a></li>
                 <li><a href="https://www.instagram.com/c.a.r.e.connect" target="_blank" rel="noopener">Instagram @c.a.r.e.connect</a></li>
             </ul>
+            <p class="cross fam">Chcete pracovat jako chůva? <label for="v-nan">Přepnout stránku</label></p>
+            <p class="cross nan">Hledáte chůvu pro svou rodinu? <label for="v-fam">Přepnout stránku</label></p>
         </div>
     </section>
 

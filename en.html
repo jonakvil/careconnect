@@ -11,16 +11,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+
+<!-- page view: these two radio buttons decide what is shown. class="fam" = families only, class="nan" = nannies only, no class = both -->
+<input class="view-input" type="radio" name="view" id="v-fam" value="family" aria-label="I need a nanny" checked>
+<input class="view-input" type="radio" name="view" id="v-nan" value="nanny" aria-label="I want to be a nanny">
 
 <header class="site-header">
     <a class="logo" href="#top" aria-label="CareConnect"><span class="care">Care</span><span class="connect">Connect</span></a>
     <nav>
         <a href="#o-mne">About me</a>
-        <a href="#proc">Why us</a>
-        <a href="#sluzby">Services</a>
-        <a href="#pro-chuvy">For nannies</a>
+        <a href="#proc"><span class="fam">Why us</span><span class="nan">Who I look for</span></a>
+        <a href="#sluzby"><span class="fam">Services</span><span class="nan">Work</span></a>
+        <a href="#recenze">Reviews</a>
         <a href="#kontakt">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -34,10 +39,23 @@
     <section class="hero">
         <div class="hero-text">
             <h1 class="wordmark"><span class="care">Care</span><span class="connect">Connect</span></h1>
-            <p class="lead">A place that connects families with verified nannies in Prague, the surrounding area and abroad.</p>
-            <div class="hero-actions">
-                <a class="btn" href="#kontakt">I need a nanny</a>
-                <a class="btn btn-outline" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Nanny questionnaire</a>
+            <div class="switch view-switch">
+                <label for="v-fam">I need a nanny</label>
+                <label for="v-nan">I want to be a nanny</label>
+            </div>
+            <div class="hero-copy fam">
+                <p class="lead">A place that connects families with verified nannies in Prague, the surrounding area and abroad.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="#kontakt">Write to me</a>
+                    <a class="btn btn-outline" href="#jak">How it works</a>
+                </div>
+            </div>
+            <div class="hero-copy nan">
+                <p class="lead">Looking for meaningful work as a nanny? I will connect you with a family that suits you.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Fill in the questionnaire</a>
+                    <a class="btn btn-outline" href="#jak">How it works</a>
+                </div>
             </div>
         </div>
         <figure class="hero-photo">
@@ -57,34 +75,81 @@
     </section>
 
     <section id="proc" class="section band">
-        <div class="narrow">
+        <div class="narrow fam">
             <h2>Why did I start CareConnect?</h2>
             <p>As a nanny I know how demanding caring for children and their families can be. It is even harder when you don't have the right people.</p>
             <p>So I decided to start CareConnect – a place that helps bring families and nannies together.</p>
+        </div>
+        <div class="narrow nan">
+            <h2>Who am I looking for?</h2>
+            <p>Being a nanny is not just about looking after children. It is about support, trust and being someone the family can lean on in everyday life.</p>
+            <h3>I am looking for you if…</h3>
+            <ul class="checks">
+                <li>you have experience looking after children</li>
+                <li>you can also help around the house</li>
+                <li>you are reliable and empathetic</li>
+            </ul>
         </div>
     </section>
 
     <section id="jak" class="section">
         <h2>How it works</h2>
-        <ol class="steps">
+        <ol class="steps fam">
             <li><h3>Send your request</h3><p>Tell me what you are looking for: how many children, how often and when.</p></li>
             <li><h3>We choose a nanny</h3><p>Together we choose from nannies I have verified myself.</p></li>
             <li><h3>I connect you</h3><p>I introduce the family and the nanny, so that everyone gets along.</p></li>
         </ol>
+        <ol class="steps nan">
+            <li><h3>Fill in the questionnaire</h3><p>It is a short form, or you can send me a message.</p></li>
+            <li><h3>We get to know each other</h3><p>I verify every nanny myself, so we meet first.</p></li>
+            <li><h3>I connect you with a family</h3><p>We will find an arrangement that suits you.</p></li>
+        </ol>
     </section>
 
     <section id="sluzby" class="section tinted">
-        <h2>Services</h2>
+        <h2 class="fam">Services</h2>
+        <h2 class="nan">Ways to work together</h2>
         <!-- on phones this is a swipeable carousel, one card at a time -->
-        <div class="cards" tabindex="0" role="region" aria-label="Overview of services">
+        <div class="cards fam" tabindex="0" role="region" aria-label="Overview of services">
             <article><h3>One-off babysitting</h3><p>Occasional care for a single day or an evening event.</p></article>
             <article><h3>Weekend help</h3><p>Help with the children when you need it at the weekend.</p></article>
             <article><h3>Evening babysitting</h3><p>Care in the evening, so you have some time for yourselves.</p></article>
             <article><h3>Part-time care</h3><p>Regular help for a few hours a week.</p></article>
             <article><h3>Full-time nanny</h3><p>Up to 45 hours a week with a nanny who becomes part of the family.</p></article>
         </div>
+        <div class="cards nan" tabindex="0" role="region" aria-label="Ways to work together for nannies">
+            <article><h3>One-off babysitting</h3><p>Occasional care for a single day or an evening event.</p></article>
+            <article><h3>Weekend help</h3><p>Only free at the weekend? Then this is the right choice.</p></article>
+            <article><h3>Evening babysitting</h3><p>You study or work during the day and want to spend your evenings meaningfully.</p></article>
+            <article><h3>Part-time care</h3><p>Regular help for a few hours a week.</p></article>
+            <article><h3>Full-time nanny</h3><p>Work up to 45 hours a week and become part of the family.</p></article>
+        </div>
         <p class="swipe-hint" aria-hidden="true">← swipe →</p>
         <p class="center">I match every arrangement individually to the needs of both the family and the nanny.</p>
+    </section>
+
+    <section id="recenze" class="section">
+        <h2>Reviews</h2>
+        <!-- switch without JavaScript: two hidden radio buttons, the labels below act as the switch -->
+        <input class="rev-input" type="radio" name="recenze" id="r-rodiny" checked>
+        <input class="rev-input" type="radio" name="recenze" id="r-chuvy">
+        <div class="switch">
+            <label for="r-rodiny">From families</label>
+            <label for="r-chuvy">From nannies</label>
+        </div>
+
+        <!-- to add a photo, replace <div class="placeholder">…</div> with <img src="images/recenze/name.jpg" alt="…"> -->
+        <div class="reviews reviews-rodiny" tabindex="0" role="region" aria-label="Reviews from families">
+            <figure class="review"><div class="placeholder">Photo</div><figcaption><blockquote><em>[review text]</em></blockquote><cite><em>[name, e.g. Petra – mum of two]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Photo</div><figcaption><blockquote><em>[review text]</em></blockquote><cite><em>[name]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Photo</div><figcaption><blockquote><em>[review text]</em></blockquote><cite><em>[name]</em></cite></figcaption></figure>
+        </div>
+        <div class="reviews reviews-chuvy" tabindex="0" role="region" aria-label="Reviews from nannies">
+            <figure class="review"><div class="placeholder">Photo</div><figcaption><blockquote><em>[review text]</em></blockquote><cite><em>[name, e.g. Anna – nanny]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Photo</div><figcaption><blockquote><em>[review text]</em></blockquote><cite><em>[name]</em></cite></figcaption></figure>
+            <figure class="review"><div class="placeholder">Photo</div><figcaption><blockquote><em>[review text]</em></blockquote><cite><em>[name]</em></cite></figcaption></figure>
+        </div>
+        <p class="swipe-hint" aria-hidden="true">← swipe →</p>
     </section>
 
     <section id="galerie" class="section">
@@ -94,31 +159,20 @@
         <p class="center"><a class="btn btn-navy" href="https://www.instagram.com/c.a.r.e.connect" target="_blank" rel="noopener">Follow @c.a.r.e.connect</a></p>
     </section>
 
-    <section id="pro-chuvy" class="section tinted">
-        <div class="narrow">
-            <h2>For nannies</h2>
-            <p>Being a nanny is not just about looking after children. It is about support, trust and being someone the family can lean on in everyday life.</p>
-            <h3>I am looking for you if…</h3>
-            <ul>
-                <li>you have experience looking after children,</li>
-                <li>you can also help around the house,</li>
-                <li>you are reliable and empathetic.</li>
-            </ul>
-            <p>The work can fit around your availability: one-off, weekend, evening, part-time or full-time.</p>
-            <p><a class="btn btn-navy" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Fill in the questionnaire</a></p>
-        </div>
-    </section>
-
     <section id="kontakt" class="section band">
         <div class="narrow">
             <h2>Contact</h2>
-            <p>Write or call and we will arrange everything.</p>
+            <p class="fam">Write or call and we will arrange everything.</p>
+            <p class="nan">Fill in the short questionnaire, or simply write to me.</p>
+            <p class="nan"><a class="btn" href="https://forms.gle/AuHNGE2X9kiXqc6WA" target="_blank" rel="noopener">Fill in the questionnaire</a></p>
             <ul class="contact">
                 <li><a href="mailto:careconnect@email.cz">careconnect@email.cz</a></li>
                 <li><a href="tel:+420000000000">+420 000 000 000</a></li>
                 <li><a href="https://wa.me/420000000000" target="_blank" rel="noopener">WhatsApp</a></li>
                 <li><a href="https://www.instagram.com/c.a.r.e.connect" target="_blank" rel="noopener">Instagram @c.a.r.e.connect</a></li>
             </ul>
+            <p class="cross fam">Would you like to work as a nanny? <label for="v-nan">Switch the page</label></p>
+            <p class="cross nan">Looking for a nanny for your family? <label for="v-fam">Switch the page</label></p>
         </div>
     </section>
 
