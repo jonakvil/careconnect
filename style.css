@@ -21,13 +21,10 @@ h3{font-size:1.15rem;font-weight:600;color:var(--navy)}
 p{margin:0 0 1em;max-width:62ch}
 em{color:#8a8fb5}
 
-/* logo: script "Care" + sans "Connect" */
-.care{font-family:var(--script);font-weight:400}
-.connect{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;margin-left:-.05em}
+/* logo: images/logo.png (white on transparent, so it needs a dark background) */
 
 .site-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.7rem clamp(1rem,4vw,3rem);background:var(--navy);color:#fff}
-.logo{text-decoration:none;font-size:1.6rem;line-height:1}
-.logo .care{font-size:1.9rem}
+.logo img{height:2.4rem;width:auto}
 .site-header nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin-left:auto}
 .lang{display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
 .lang a{text-decoration:none;font-size:.8rem;font-weight:600;line-height:1;padding:.4rem .65rem;border-radius:999px;transition:background-color .25s ease,color .25s ease}
@@ -45,7 +42,9 @@ em{color:#8a8fb5}
 .hero::before{content:"";position:absolute;z-index:-1;inset:-20%;background:radial-gradient(circle at 25% 30%,rgba(142,163,214,.28),transparent 38%),radial-gradient(circle at 75% 75%,rgba(74,84,190,.45),transparent 42%)}
 .hero-text{padding-bottom:clamp(2rem,6vw,5rem)}
 .wordmark{font-weight:400;font-size:clamp(3.6rem,8.6vw,7.5rem);margin:0 0 .3em;line-height:1}
-.wordmark .care{font-size:1.25em}
+.wordmark img{width:min(100%,30rem);height:auto}
+/* logo inside a heading: sized by the text, "Connect" sits on the text line */
+.inline-logo{display:inline-block;height:1.65em;width:auto;vertical-align:baseline;margin:0 .1em}
 .lead{font-size:1.25rem;max-width:30ch;margin-bottom:1.6em}
 /* rounded only on top, so the photo rises out of the white section below */
 .hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip} /* keeps the photo shadow from spilling onto the white part */
