@@ -118,12 +118,13 @@ em{color:#8a8fb5}
 
 .reviews{display:flex;gap:1.5rem;max-width:1100px;margin:2rem auto 0;padding:.5rem .25rem 1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--stripe) transparent;animation:rev-in .4s ease}
 @keyframes rev-in{from{opacity:0;transform:translateY(10px)}}
-.review{flex:0 0 min(320px,85%);scroll-snap-align:start;margin:0;background:#fff;border-radius:1.5rem;overflow:hidden;box-shadow:0 8px 24px rgba(20,24,98,.12)}
+.review{flex:0 0 min(440px,85%);scroll-snap-align:start;margin:0;background:#fff;border-radius:1.5rem;overflow:hidden;box-shadow:0 8px 24px rgba(20,24,98,.12)}
 /* centred while all cards fit, scrollable from the start once they don't */
 .review:first-child{margin-left:auto}
 .review:last-child{margin-right:auto}
-.review img,.review .placeholder{width:100%;aspect-ratio:4/3;object-fit:cover;min-height:0}
-.review figcaption{padding:1.25rem 1.5rem 1.5rem}
+.review img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.review figcaption{padding:1.5rem 1.75rem 1.75rem}
+.review blockquote::before{content:"”";display:block;height:2.2rem;font-family:Georgia,serif;font-size:4.5rem;line-height:1;color:var(--stripe)}
 .review blockquote{margin:0 0 .8rem}
 .review cite{font-style:normal;font-weight:600;color:var(--navy)}
 
